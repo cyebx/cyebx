@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
+    <style>body.gated{background:#000}</style>
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta property="og:title" content="KAIZEN ∞ by Cyebx" />
+    <meta property="og:description" content="Your study timer, music and PDF reader. Open the workspace without signing in." />
+    <title>KAIZEN ∞ — Study Workspace</title>
+    <meta name="kaizen-build" content="3.1.1" />
+    <meta name="application-name" content="KAIZEN ∞" />
+    <meta name="apple-mobile-web-app-title" content="KAIZEN ∞" />
+    <meta
+      name="description"
+      content="KAIZEN ∞ by Cyebx. Study with a timer, stopwatch, music and PDF reader. No sign-in needed. Keep your study history on this device."
+    />
+    <meta name="theme-color" content="#0B0B0D" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link
+      rel="preload"
+      href="font.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="ecosystem.css" />
+    <link rel="stylesheet" href="entry.css" />
+    <link rel="icon" type="image/png" sizes="16x16" href="brand/icon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="brand/icon-32.png" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      sizes="any"
+      href="brand/favicon.svg"
+    />
+    <link rel="apple-touch-icon" sizes="180x180" href="brand/icon-180.png" />
+  </head>
+  <body class="gated">
+    <div id="scene"></div>
+    <div id="snow"></div>
+    <div id="intro" aria-hidden="true" hidden></div>
+    <div id="workspace">
+      <header class="chrome">
+        <div class="row">
+          <button
+            class="circle"
+            id="menu"
+            title="Explore"
+            aria-label="Explore"
+            onclick="explore()"
+          >
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="brand" role="img" aria-label="KAIZEN ∞ by Cyebx">
+            <span>KAIZEN</span
+            ><svg
+              viewBox="0 0 64 32"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+            >
+              <path
+                pathLength="1"
+                d="M32 16C25.8 8.5 21.8 3 14.8 3C7.8 3 2.6 8.6 2.6 16S7.8 29 14.8 29C21.8 29 25.8 23.5 32 16S42.2 3 49.2 3C56.2 3 61.4 8.6 61.4 16S56.2 29 49.2 29C42.2 29 38.2 23.5 32 16Z"
+              />
+            </svg>
+            <small class="creator"><em>by</em> Cyebx</small>
+          </div>
+        </div>
+        <nav id="tools"></nav>
+      </header>
+      <main>
+        <div id="sessionLine" hidden></div>
+        <div class="tabs glass">
+          <button id="watch" onclick="mode(0)">
+            <i data-lucide="timer"></i>Stopwatch</button
+          ><button id="count" onclick="mode(1)">
+            <i data-lucide="hourglass"></i>Timer
+          </button>
+        </div>
+        <div id="face" onclick="editDigits(event)">
+          <div id="clock" role="timer" aria-live="off">
+            <span>00</span><b></b><span>00</span><b></b><span>00</span>
+          </div>
+          <div id="bar"></div>
+        </div>
+        <div id="meta"></div>
+        <div id="controls" class="row"></div>
+        <button id="next" onclick="points()" hidden></button>
+      </main>
+      <footer class="chrome">
+        <button onclick="music()" id="music">
+          <i data-lucide="audio-lines"></i>Music
+        </button>
+        <div class="row" id="study"></div>
+        <button id="today" onclick="historyPanel()">
+          <i data-lucide="chart-no-axes-column"></i>Today
+          <strong>0h 00m</strong>
+        </button>
+      </footer>
+      <div id="bottom"></div>
+    </div>
+    <section id="reader" hidden>
+      <div id="toolbar" class="row chrome"></div>
+      <div id="searchbar" class="row" hidden></div>
+      <div id="pages">
+        <div id="thumbs" hidden></div>
+        <div id="area">
+          <div id="scroll" tabindex="0">
+            <div id="viewer" class="pdfViewer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div id="island" hidden></div>
+    <div id="net" hidden></div>
+    <div id="mini" hidden></div>
+    <aside id="player" hidden></aside>
+    <input hidden id="file" type="file" accept="application/pdf,.pdf" />
+    <div id="warning" hidden role="alert">
+      Browser storage unavailable or full. Export your data before closing.
+    </div>
+    <div id="live" role="status" class="sr"></div>
+    <div id="alerts"></div>
+    <dialog id="panel"></dialog>
+    <script src="engine.js"></script>
+    <script src="identity.js"></script>
+    <script src="icons.js"></script>
+    <script src="common.js"></script>
+    <script src="sessions.js"></script>
+    <script src="checkpoints.js"></script>
+    <script src="reader.js"></script>
+    <script src="media.js"></script>
+    <script src="wallpapers.js"></script>
+    <script src="settings.js"></script>
+    <script src="clock.js"></script>
+    <script src="shell.js"></script>
+    <script src="island.js"></script>
+    <script src="study-sync.js"></script>
+<script src="firebase-settings.js"></script><script src="insights-tag.js"></script>
+    <script src="signin.js"></script>
+    <script src="account.js"></script>
+    <script>modules.set("account",Promise.resolve());</script>
+    <script src="main.js"></script>
+  <!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "99ad7507a2844bd99c0208a17a87c1d6"}'></script><!-- Cloudflare Pages Analytics --></body>
+</html>

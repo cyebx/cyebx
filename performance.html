@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>KAIZEN ∞ — Release report</title>
+<link rel="icon" href="brand/favicon.svg">
+<link rel="stylesheet" href="entry.css">
+<style>
+@font-face{font-family:Manrope;src:url(font.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1040px;padding:clamp(18px,4vh,42px) clamp(14px,4vw,30px);background:#0b0b0d;color:#eeeef2;font:15px/1.65 Manrope,sans-serif}
+header{padding:clamp(26px,4vw,42px);border-radius:24px;border:1px solid #ffffff21;background:linear-gradient(90deg,#101015 0%,#101015ec 28%,#10101525 77%),url(medium/dusk.webp) center 51% / cover}
+h1{display:flex;align-items:center;gap:.32em;font-size:clamp(24px,4vw,32px);line-height:1.2;letter-spacing:.16em;margin:0}
+h1 svg{width:1.75em;stroke-width:4.8;color:#d4bc92}
+header p{margin:9px 0 25px}
+header .workspaceLink{max-width:285px}
+nav.reportLinks{grid-template-columns:repeat(3,1fr);gap:12px}
+nav.reportLinks a{font-size:15px;min-height:52px;gap:10px}
+:focus-visible{outline:3px solid #d4bc92;outline-offset:3px}
+h2{color:#d4bc92;margin:1.7em 0 .65em;font-size:clamp(19px,3.5vw,23px);line-height:1.4}
+table{border-collapse:collapse;width:100%;font-size:14px}
+tr:first-child{color:#d4bc92;background:#19191b}
+tr:nth-child(even){background:#121215}
+td{padding:12px;border-bottom:1px solid #323235;vertical-align:top}
+td:first-child{min-width:9em}
+p{color:#c8c8d0;overflow-wrap:anywhere}
+section{scroll-margin-top:24px}
+section div{overflow-x:auto}
+@media(max-width:600px){
+  header{text-align:center;background:linear-gradient(#10101517,#101015f7 72%),url(medium/dusk.webp) center 45% / cover;padding:110px 18px 20px}
+  h1{justify-content:center;margin-inline:auto}
+  header p{margin:8px 0 18px;font-size:14px}
+  header .workspaceLink{max-width:none}
+  nav.reportLinks{gap:5px;grid-template-columns:1.3fr .72fr 1.15fr}
+  nav.reportLinks a{font-size:clamp(11px,3.1vw,13px);gap:5px;flex-direction:column}
+}
+section{scroll-margin-top:12px}section h2{margin-top:1.3em}header{padding-block:28px}
+section .return{display:inline-flex;color:#d4bc92;margin-top:16px;font-weight:600}
+@media(max-width:590px){.reportLinks a{padding:6px 2px} td{min-width:106px}section>div{overflow-x:auto}}
+</style>
+</head>
+<body>
+<header>
+<h1 class="signedLogo" aria-label="KAIZEN ∞ by Cyebx">KAIZEN <svg viewBox="0 0 64 32" fill="none" stroke="currentColor" aria-hidden="true"><path d="M32 16C25.8 8.5 21.8 3 14.8 3C7.8 3 2.6 8.6 2.6 16S7.8 29 14.8 29C21.8 29 25.8 23.5 32 16S42.2 3 49.2 3C56.2 3 61.4 8.6 61.4 16S56.2 29 49.2 29C42.2 29 38.2 23.5 32 16Z"/></svg><small class="creator"><em>by</em> Cyebx</small></h1>
+<p>Small steps. Infinite progress.</p>
+<a class="workspaceLink" href="./?entry=menu">Back to workspace</a>
+</header>
+<nav class="reportLinks" aria-label="Release report">
+<a href="#PERFORMANCE"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-3m5 3V6m5 10V9"/></svg>Measurements</a>
+<a href="#TESTS"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 6 2 2 4-4M12 6h9M3 16l2 2 4-4m3 2h9"/></svg>Tests</a>
+<a href="#CHECKLIST"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Feature status</a>
+</nav>
+<section id="PERFORMANCE"><h2>Performance measurements</h2><p>Chromium in the cloud, 1366 × 768, 4× DevTools CPU throttling, no GPU or hardware equivalence assumed. The original capture used the v2 static app. v3 captures used an authenticated reload after service worker installation and included account synchronization. Different server, cache, concurrency and host conditions make these observational samples. They do not isolate a causal improvement or represent typical Brave performance.</p><div><table><tr><th scope="col">Metric</th><th scope="col">v2 baseline</th><th scope="col">v3 Balanced</th><th scope="col">v3 Performance</th></tr><tr><td>Script bytes through startup</td><td>108151</td><td>160473</td><td>161521</td></tr><tr><td>DOMContentLoaded end, ms</td><td>1323</td><td>417</td><td>4455</td></tr><tr><td>Idle main-thread task time per 4.1s, ms</td><td>2.3</td><td>20.8</td><td>2.6</td></tr><tr><td>Running task time per 4.1s, ms</td><td>124.4</td><td>374.5</td><td>429.8</td></tr><tr><td>Clock display calls including start</td><td>5</td><td>5</td><td>5</td></tr><tr><td>Start/pause median, ms</td><td>16.3</td><td>31.55</td><td>19.0</td></tr><tr><td>Settings open and close median, ms</td><td>86.05</td><td>164.75</td><td>93.25</td></tr><tr><td>Theme change median, ms</td><td>16.4</td><td>11.1</td><td>5.95</td></tr><tr><td>Playback task time per 4.1s, ms</td><td>1389.1</td><td>355.4</td><td>588.2</td></tr><tr><td>PDF scroll frame gaps median / upper sample, ms</td><td>117 / 283</td><td>100 / 433</td><td>150 / 583</td></tr><tr><td>PDF → clock → PDF median, ms</td><td>2.8</td><td>4.35</td><td>23.45</td></tr><tr><td>Retained PDF canvases</td><td>5</td><td>5</td><td>4</td></tr><tr><td>24 MP wallpaper import, ms</td><td>1788</td><td>2126</td><td>3948</td></tr><tr><td>Longest main-thread task during import, ms</td><td>113</td><td>151</td><td>219</td></tr><tr><td>Audio continued after switching views</td><td>yes</td><td>yes</td><td>yes</td></tr></table></div><p>These results describe earlier releases. Your device, browser and documents can change these timings.</p><a class="return" href="./?entry=menu">Back to the welcome screen</a></section><section id="TESTS"><h2>Tests</h2><p>Earlier release checks cover the timer, PDF reader and interface. The Ubuntu checks apply to the separate desktop build.</p><div><table><tr><th scope="col">Feature</th><th scope="col">What we checked</th></tr><tr><td>Credit · 3.0.4</td><td>Verified “by Cyebx” under the logo at 1366px and 320px, on a light theme, in the welcome screen and Settings, after pausing a timer, and with reduced motion.</td></tr><tr><td>Cache and desktop · 3.0.4</td><td>Upgraded from 3.0.3 with a running stopwatch. Restored the paused timer offline. Tested the extracted Ubuntu package with Chromium, including closing two windows and restoring the PDF and saved timer after restarting.</td></tr><tr><td>Cinematic startup · 3.0.2</td><td>Chromium checked all four CSS stages and the 1800 ms timeline. At 320 and 1366 px, removal occurred 1902–1904 ms after insertion on the test host. The timer and entry controls were ready underneath. Tests covered direct keyboard and timer input, wallpaper restoration, internal navigation, resumed sessions, the startup toggle, Performance mode and reduced motion. These samples do not predict frame rates on a physical laptop.</td></tr><tr><td>Workspace entry · 3.0.1</td><td>Checked Workspace and the three report links at 1366, 390 and 320 px. A guest started and paused a stopwatch, reloaded, saved, reopened offline and returned in a new tab. Account export excluded the guest record.</td></tr><tr><td>Pause</td><td>20m focus + 10m pause + 15m focus yielded 2100s using the injected server clock.</td></tr><tr><td>PDF and music</td><td>Original local 12-page PDF opened with a running mock exam and local WAV. Highlighted selected text, opened floating view, expanded and returned. Page 5, scale 1.2 and scroll offset 5370 were preserved. Music remained unpaused. The exported copy parsed as a 12-page PDF.</td></tr><tr><td>Appearance</td><td>6000 × 4000 image import, theme switches and saved custom accent plus Sakura effect on reload. Local MP4 playback and long video-memory tests remain unverified.</td></tr><tr><td>Island</td><td>Chromium opened Document PiP, both clocks displayed 03:14:53 and the floating content compacted. Closing left the active timer running. A separate in-page test covered idle, hover, left edge drag and docking. Touch, all edges and OS-level placement were not physically tested.</td></tr><tr><td>Stability</td><td>Injected six hours of second-by-second updates and observed 18 checkpoint events. DOM nodes remained at 363 and listeners at 93. Post-collection JS heap went from 2,636,428 to 2,819,856 bytes. This was an accelerated test with one document.</td></tr></table></div><a class="return" href="./?entry=menu">Back to the welcome screen</a></section><section id="CHECKLIST"><h2>Feature status</h2><div><table><tr><th scope="col">Public website</th><th scope="col">Availability</th></tr><tr><td>Sign in</td><td>Google, Microsoft and email require Firebase configuration. Choose Continue without signing in to study immediately.</td></tr><tr><td>Stopwatch and timer</td><td>Available with saved sessions, checkpoints, Pomodoro and mock exams.</td></tr><tr><td>Study history and notes</td><td>Stored in this browser. Use Settings → Data to export backups. Signing in does not enable cloud sync.</td></tr><tr><td>PDF reader</td><td>Open local PDFs, take notes and export marked pages.</td></tr><tr><td>Appearance</td><td>Wallpapers, themes, startup animation and performance modes are available in Settings.</td></tr><tr><td>Music</td><td>Local audio and supported YouTube and Spotify links. Availability depends on the provider.</td></tr><tr><td>Phone and Windows</td><td>Install through your browser from Settings. Installation options depend on the browser and device.</td></tr><tr><td>Online groups and account sync</td><td>Unavailable on this public website.</td></tr></table></div><a class="return" href="./?entry=menu">Back to the welcome screen</a></section><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "99ad7507a2844bd99c0208a17a87c1d6"}'></script><!-- Cloudflare Pages Analytics --></body></html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>KAIZEN ∞</title>
+  <style>
+    @font-face {
+      font-family: Manrope;
+      src: url(font.woff2);
+    }
+    body {
+      margin: 0;
+      background: #0b0b0d;
+      color: #d4bc92;
+      text-align: center;
+      display: grid;
+      place-content: center;
+      min-height: 100vh;
+      font:
+        14px Manrope,
+        sans-serif;
+    }
+    strong {
+      font-size: min(var(--size), 42vh);
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2px;
+      margin: 6px;
+    }
+    small {
+      letter-spacing: 0.18em;
+    }
+    button {
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      padding: 6px 18px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+    .flip span {
+      padding: 0 0.06em;
+      background: #8882;
+      border-radius: 0.12em;
+    }
+  </style>
+  <small>KAIZEN ∞</small
+  ><strong id="read" role="timer"></strong>
+  <div id="buttons">
+    <button id="go">Start</button> <button id="reset">Reset</button>
+  </div>
+  <script>
+    const opt = Object.fromEntries(new URLSearchParams(location.search)),
+      ty = opt.Type,
+      display = document.querySelector("strong"),
+      clock = ["Clock", "Flip clock"].includes(ty),
+      base = Math.max(60, Math.min(86400, (Number(opt.Minutes) || 25) * 60)),
+      watch = ty === "Stopwatch";
+    let since = 0,
+      elapsed = 0,
+      delay,
+      rest = false;
+    for (let key of ["Bg", "Color"])
+      if (/^#[0-9a-f]{6}$/i.test(opt[key]))
+        document.body.style[key === "Bg" ? "background" : "color"] = opt[key];
+    display.style.setProperty(
+      "--size",
+      opt.Size === "Small" ? "11vw" : opt.Size === "Large" ? "21vw" : "17vw",
+    );
+    if (opt.Style === "Monospace") display.style.fontFamily = "monospace";
+    if (opt.Style !== "Bold") display.style.fontWeight = 500;
+    if (ty === "Flip clock") display.className = "flip";
+    buttons.hidden = clock;
+    function update() {
+      clearTimeout(delay);
+      let t = Date.now(),
+        ms = elapsed + (since ? t - since : 0),
+        limit = rest ? 300 : base;
+      if (!clock && !watch && ms >= limit * 1000) {
+        if (ty === "Pomodoro") {
+          rest = !rest;
+          since = t;
+          elapsed = 0;
+          ms = 0;
+          limit = rest ? 300 : base;
+          document.querySelector("small").textContent = rest
+            ? "BREAK"
+            : "FOCUS";
+        } else {
+          since = 0;
+          elapsed = 0;
+          go.textContent = "Start";
+        }
+      }
+      let n = watch
+        ? Math.floor(ms / 1000)
+        : Math.max(0, Math.ceil(limit - ms / 1000));
+      let parts = clock
+        ? new Date().toTimeString().slice(0, 8).split(":")
+        : [Math.floor(n / 3600), Math.floor(n / 60) % 60, n % 60];
+      display.innerHTML = parts
+        .map((x) => "<span>" + String(x).padStart(2, "0") + "</span>")
+        .join(":");
+      if (clock || since)
+        delay = setTimeout(update, 1005 - ((clock ? t : ms) % 1000));
+    }
+    go.onclick = () => {
+      if (since) {
+        elapsed += Date.now() - since;
+        since = 0;
+      } else since = Date.now();
+      go.textContent = since ? "Pause" : "Resume";
+      update();
+    };
+    reset.onclick = () => {
+      since = elapsed = 0;
+      rest = false;
+      document.querySelector("small").textContent = "KAIZEN ∞";
+      go.textContent = "Start";
+      update();
+    };
+    update();
+  </script>
+</html>
